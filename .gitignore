@@ -1,0 +1,9 @@
+.vs/
+build/
+cmake-build-*/
+Debug/
+Release/
+x64/
+*.sln
+*.vcxproj*
+*.user
