@@ -4,6 +4,10 @@ project(UML_Editor LANGUAGES CXX)
 
 include(FetchContent)
 
+set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)
+set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
+set(SFML_BUILD_GRAPHICS ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
     SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
@@ -24,10 +28,6 @@ FetchContent_MakeAvailable(json)
 add_executable(UML_Editor main.cpp "GraphicElement.h" "GraphicElement.cpp" "ClassBox.h" "ClassBox.cpp"    "DrawingField.h" "DrawingField.cpp" "Connection.cpp" "Connection.h" "EditorView.h" "EditorView.cpp" "Toolbar.cpp" "MenuBar.cpp" "MenuBar.h" "Serializer.h" "Serializer.cpp")
 
 target_compile_features(UML_Editor PRIVATE cxx_std_17)
-
-if(MSVC)
-    target_compile_options(UML_Editor PRIVATE /utf-8)
-endif()
 
 target_link_libraries(UML_Editor PRIVATE
     SFML::Graphics
