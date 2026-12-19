@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "GraphicElement.h"
 #include <string>
 #include <vector>
@@ -21,6 +21,10 @@ private:
 
 	bool isSelected = false;
 public:
+	std::string GetName() const;
+	const std::vector<std::string>& GetAttributes() const;
+	const std::vector<std::string>& GetMethods() const;
+
 	ClassBox(std::string name, sf::Vector2f size, sf::Vector2f pos, sf::Font& font);
 
 	void Draw(sf::RenderWindow& window) override;

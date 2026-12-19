@@ -77,4 +77,13 @@ void DrawingField::RemoveElement(GraphicElement* element) {
         ),
         graphicsElements.end()
     );
+
+}
+
+const std::vector<std::unique_ptr<GraphicElement>>& DrawingField::GetElements() const {
+        return graphicsElements;
+}
+
+void DrawingField::Clear() {
+    graphicsElements.clear();
 }

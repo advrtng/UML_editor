@@ -13,12 +13,26 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SFML)
 
+FetchContent_Declare(
+    json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.12.0
+)
 
-add_executable(UML_Editor main.cpp "GraphicElement.h" "GraphicElement.cpp" "ClassBox.h" "ClassBox.cpp"    "DrawingField.h" "DrawingField.cpp" "Connection.cpp" "Connection.h")
+FetchContent_MakeAvailable(json)
+
+add_executable(UML_Editor main.cpp "GraphicElement.h" "GraphicElement.cpp" "ClassBox.h" "ClassBox.cpp"    "DrawingField.h" "DrawingField.cpp" "Connection.cpp" "Connection.h" "EditorView.h" "EditorView.cpp" "Toolbar.cpp" "MenuBar.cpp" "MenuBar.h" "Serializer.h" "Serializer.cpp")
 
 target_compile_features(UML_Editor PRIVATE cxx_std_17)
 
-target_link_libraries(UML_Editor PRIVATE SFML::Graphics)
+if(MSVC)
+    target_compile_options(UML_Editor PRIVATE /utf-8)
+endif()
+
+target_link_libraries(UML_Editor PRIVATE
+    SFML::Graphics
+    nlohmann_json::nlohmann_json
+)
 
 add_custom_command(TARGET UML_Editor POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

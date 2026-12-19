@@ -197,3 +197,15 @@ void Connection::SetSelected(bool selected) {
 bool Connection::ConnectsTo(GraphicElement* element) const {
     return startElement == element || endElement == element;
 }
+
+GraphicElement* Connection::GetStartElement() const {
+    return startElement;
+}
+
+GraphicElement* Connection::GetEndElement() const {
+    return endElement;
+}
+
+ConnectionType Connection::GetConnectionType() const {
+    return type;
+}

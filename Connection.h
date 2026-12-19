@@ -24,6 +24,10 @@ private:
     sf::Vector2f GetCenter(GraphicElement* element) const;
 
 public:
+    GraphicElement* GetStartElement() const;
+    GraphicElement* GetEndElement() const;
+    ConnectionType GetConnectionType() const;
+
     Connection(
         GraphicElement* start,
         GraphicElement* end,
@@ -40,3 +44,4 @@ public:
     void SetSelected(bool selected) override;
     bool ConnectsTo(GraphicElement* element) const;
 };
+

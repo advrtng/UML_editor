@@ -1,4 +1,4 @@
-#include "ClassBox.h"
+﻿#include "ClassBox.h"
 
 void ClassBox::Draw(sf::RenderWindow& window) {
 	window.draw(shape);
@@ -178,4 +178,16 @@ void ClassBox::RemoveMethod(size_t index) {
 
 sf::Vector2f ClassBox::GetSize() const {
 	return shape.getSize();
+}
+
+std::string ClassBox::GetName() const {
+	return classname;
+}
+
+const std::vector<std::string>& ClassBox::GetAttributes() const {
+	return class_attributes;
+}
+
+const std::vector<std::string>& ClassBox::GetMethods() const {
+	return class_methods;
 }
